@@ -92,7 +92,7 @@ textarea::placeholder{color:var(--d)}
 const $=s=>document.querySelector(s);
 const log=$("#log"),box=$("#box"),go=$("#go");
 let ctl=null,busy=false;
-const PROMPTS=["What is Python?","What else do you know about it?","Explain retrieval-augmented generation","What is FAISS?","Calculate 2 ** 10","What is the latest stable Python version?"];
+const PROMPTS=["What is Python?","Who created Python?","Explain retrieval-augmented generation","What is prompt injection?","Calculate 2 ** 10","What is the latest stable Python version?"];
 
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function md(t){
