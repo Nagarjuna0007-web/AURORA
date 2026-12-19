@@ -1,4 +1,11 @@
+from datetime import datetime, timedelta
+
 from app.web.web_relevance_scorer import WebRelevanceScorer
+
+
+def _days_ago(days):
+    """ISO date `days` before today, so the test never goes stale."""
+    return (datetime.now() - timedelta(days=days)).strftime("%Y-%m-%d")
 
 
 def test_authoritative_source_can_outscore_secondary_source():
@@ -33,13 +40,13 @@ def test_fresh_result_can_outscore_old_result_for_current_query():
             "title": "AI News",
             "snippet": "AI developments",
             "source_authority": 0.0,
-            "published": "2026-08-21",
+            "published": _days_ago(40),
         },
         {
             "title": "AI News",
             "snippet": "AI developments",
             "source_authority": 0.0,
-            "published": "2026-09-09",
+            "published": _days_ago(2),
         },
     ]
 
@@ -48,4 +55,4 @@ def test_fresh_result_can_outscore_old_result_for_current_query():
         results,
     )
 
-    assert ranked[0]["published"] == "2026-09-09"
+    assert ranked[0]["published"] == _days_ago(2)

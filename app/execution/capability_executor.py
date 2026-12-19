@@ -221,9 +221,30 @@ class CapabilityExecutor:
 
         if tool is not None:
 
-            return str(
-                tool.execute(message)
-            )
+            try:
+                return str(
+                    tool.execute(message)
+                )
+
+            except ValueError as exc:
+                # A tool that cannot handle the request must not crash
+                # the whole chat.
+                logger.warning(
+                    f"Tool '{capability}' could not handle the "
+                    f"request: {exc}"
+                )
+
+                if capability == "calculator":
+                    return (
+                        "Sorry, I couldn't calculate that. Please enter "
+                        "a plain arithmetic expression, for example: "
+                        "25 * 4."
+                    )
+
+                return (
+                    f"Sorry, the {capability} tool couldn't handle "
+                    f"that request."
+                )
 
         # ==================================================
         # RAG

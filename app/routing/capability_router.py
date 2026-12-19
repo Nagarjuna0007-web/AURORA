@@ -2,6 +2,20 @@ import re
 from app.core.logger import logger
 from app.rag.rag_router import RAGRouter
 
+# A request is a calculation only when, after removing lead-in words such as
+# "calculate" or "what is", what remains is purely numbers and operators.
+# (Previously ANY "-" or "/" in a message, such as "retrieval-augmented",
+# sent the whole message to the calculator, which then failed.)
+_MATH_LEAD_IN = re.compile(
+    r"^(?:(?:can you|could you|please)\s+)*"
+    r"(?:calculate|compute|evaluate|solve|what is|what's|whats)\b[:\s]*",
+    re.IGNORECASE,
+)
+_PURE_MATH = re.compile(r"[\d\s+\-*/%().]+")
+_OPERAND_OPERATOR_OPERAND = re.compile(
+    r"(?:\d|\))\s*(?:\*\*|[+\-*/%])\s*(?:\d|\(|\.\d)"
+)
+
 
 class CapabilityRouter:
     """
@@ -155,12 +169,13 @@ class CapabilityRouter:
         a mathematical expression.
         """
 
-        query = query.strip()
+        candidate = query.strip().rstrip("?.! ")
+        candidate = _MATH_LEAD_IN.sub("", candidate).strip()
 
-        return any(
-            operator in query
-            for operator in self.calculation_indicators
-        )
+        if not _PURE_MATH.fullmatch(candidate):
+            return False
+
+        return bool(_OPERAND_OPERATOR_OPERAND.search(candidate))
 
     def _looks_like_time_query(
         self,
