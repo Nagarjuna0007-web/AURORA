@@ -5,7 +5,7 @@ answers from your own documents (RAG), searches the web with source grounding, u
 (calculator, date, time), and remembers context across a session. It ships with a command-line
 chat, a FastAPI backend and a browser UI.
 
-> Status: personal project, work in progress. Described from the source code; see **Known limitations**.
+> Status: personal project, LLM response tuning work in progress. Described from the source code; see **Known limitations**.
 
 ## Features
 - **Local LLM** through Ollama (default model `llama3`, set `MODEL_NAME` in `.env`).
@@ -60,6 +60,10 @@ docs/       architecture notes
 legacy/     an old copy of the engine kept for reference
 ```
 See `docs/ARCHITECTURE.md`.
+
+## Project Report
+Explore the complete technical documentation of AURORA, covering its architecture, core capabilities, implementation, and development journey.
+[View AURORA Project Report (PDF)](./AURORA_REPORT.pdf)
 
 ## Troubleshooting
 - `model '...' not found (404)`: set `MODEL_NAME` in `.env` to a model shown by `ollama list`, or pull it.
